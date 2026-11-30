@@ -11,7 +11,7 @@
         html { scroll-behavior: smooth; }
         body { font-family: Arial, sans-serif; background-color: #f9f9f9; color: #222; line-height: 1.6; }
         .page-container { max-width: 960px; margin: 24px auto; background-color: #ffffff; padding: 32px 40px; border: 1px solid #dddddd; }
-        
+
         /* Centered Header and Titles */
         h1, h2, h3, h4 { font-family: Calibri, Arial, sans-serif; color: #111; text-align: center; }
         .header-banner { display: block; max-width: 40%; height: auto; margin: 0 auto 16px auto; }
@@ -27,21 +27,20 @@
         td, th { border: 1px solid #dddddd; text-align: left; padding: 10px 12px; }
         th { background-color: #f0f0f0; }
         tbody tr:nth-child(even) { background-color: #f7f7f7; }
-        .table-note { font-size: 14px; color: #444; margin-top: 4px; }
 
         .abstract-box { background-color: #f4f6f8; border-left: 4px solid #555; padding: 14px 18px; margin: 12px 0; }
         .section-block { margin-top: 24px; margin-bottom: 24px; }
-        
+
+        /* Presentation video */
+        .video-box { text-align: center; background-color: #fcfcfc; border: 1px solid #e0e0e0; padding: 16px; border-radius: 4px; }
+        .video-box video { width: 100%; max-width: 800px; height: auto; aspect-ratio: 16 / 9; background: #111; }
+
         /* Unified Figure Box Styling */
         .figure-box { background-color: #fcfcfc; border: 1px solid #e0e0e0; padding: 16px; margin: 20px 0; border-radius: 4px; overflow: hidden; }
-        
-        /* Standard Images: ~30% width and floated left with text wrap */
         .figure-box.standard-img img { float: left; width: 30%; height: auto; margin-right: 20px; margin-bottom: 10px; border: 1px solid #eeeeee; }
         .figure-box.standard-img figcaption { clear: both; }
-
-        /* Full width for charts, diagrams, and tables */
         .figure-box.full-width { text-align: center; }
-        
+
         .chart-container { width: 100%; max-width: 850px; height: 420px; margin: 8px auto; }
         .math-box { display: flex; justify-content: space-between; align-items: center; max-width: 420px; background-color: #fafafa; border: 1px solid #e0e0e0; padding: 12px 16px; margin: 12px auto; }
         figure { margin: 0; }
@@ -50,12 +49,10 @@
         .btn { background-color: #555; color: #fff; border: none; padding: 6px 14px; font-size: 14px; cursor: pointer; margin-top: 10px; }
         .btn:hover { background-color: #333; }
 
-        /* In-text citation and figure links */
         a.cite, a.fig-link { color: #1a4f8b; text-decoration: none; }
         a.cite:hover, a.fig-link:hover { text-decoration: underline; }
         a.fig-link { font-weight: bold; }
 
-        /* Reference list: highlight the entry that was clicked */
         .references li { scroll-margin-top: 16px; padding: 2px 6px; margin-bottom: 4px; }
         .references li:target { background-color: #fff3b0; outline: 1px solid #e6c84c; }
         figure:target, .figure-box:target, table:target { outline: 2px solid #fff3b0; }
@@ -81,7 +78,9 @@
     <nav class="toc-bar" aria-label="Table of Contents">
         <a href="#abstract" class="toc-btn">Abstract</a>
         <span class="toc-divider">|</span>
-        <a href="#intro-heading" class="toc-btn">Introduction & Background</a>
+        <a href="#presentation" class="toc-btn">Presentation</a>
+        <span class="toc-divider">|</span>
+        <a href="#intro-heading" class="toc-btn">Introduction &amp; Background</a>
         <span class="toc-divider">|</span>
         <a href="#analysis-heading" class="toc-btn">Analysis and Discussion</a>
         <span class="toc-divider">|</span>
@@ -92,67 +91,69 @@
 
     <hr>
 
-    <!-- Abstract (not included in word count) -->
+    <!-- Abstract (excluded from word count) -->
     <div class="section-block">
         <h3 id="abstract">Abstract</h3>
         <div class="abstract-box">
             <p>
-                Reusable spacecraft must survive intense heating during atmospheric re-entry and then fly again quickly. This paper uses a literature-based comparison of the Space Shuttle, SpaceX Starship, Dream Chaser and concept ultra-high-temperature ceramic vehicles to examine this reusability paradox for orbital re-entry. Ideal stagnation temperatures rise from about 1,030 °C at Mach 5 to above 4,000 °C at Mach 10, and newer materials extend the temperatures heat shields can tolerate. However, the Shuttle's thermal protection required nearly 32,000 maintenance hours per mission, and experts doubt that Starship's tile-based shield can support rapid reuse. Falcon 9 shows that fast reuse is achievable under moderate heating. The paper argues that surviving re-entry is necessary but no longer sufficient: turnaround, through inspection, repair and certification, is the binding constraint. Airline-style reuse of orbital vehicles remains unproven.
+                Reusable spacecraft must survive intense heating during atmospheric re-entry and then fly again quickly. This paper uses a literature-based comparison of the Space Shuttle, SpaceX Starship, Dream Chaser and concept ultra-high-temperature ceramic vehicles to examine this reusability paradox for orbital re-entry. Ideal stagnation temperatures rise from about 1,030 &deg;C at Mach 5 to above 4,000 &deg;C at Mach 10, and newer materials extend the temperatures heat shields can tolerate. However, the Shuttle's thermal protection required nearly 32,000 maintenance hours per mission, and experts doubt that Starship's tile-based shield can support rapid reuse. Falcon 9 shows that fast reuse is achievable under moderate heating. The paper argues that surviving re-entry is necessary but no longer sufficient: turnaround, through inspection, repair and certification, is the binding constraint. Airline-style reuse of orbital vehicles remains unproven.
             </p>
         </div>
     </div>
 
     <hr>
 
-    <!-- Introduction -->
+    <!-- Presentation (outside the counted article) -->
     <div class="section-block">
-        <h3 id="intro-heading">1. Introduction & Background</h3>
-        <div id="intro">
-            <h4>1.1 Defining the Reusability Paradox</h4>
-            <p>
-            Early spacecraft relied on expendable heat shields. The Apollo 4 capsule returned from lunar-return velocity protected by an ablative shield that was deliberately consumed during re-entry (<a class="cite" href="#ref-msc1968">Manned Spacecraft Center, 1968</a>), an approach unsuited to routine operations (<a class="cite" href="#ref-heppenheimer1999">Heppenheimer, 1999</a>).
-            </p>
+        <h3 id="presentation">Presentation</h3>
+        <div class="video-box">
+            <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
 
+    <hr>
+
+    <!-- ARTICLE: everything from here to the references is counted -->
+    <div id="article">
+
+    <div class="section-block">
+        <h3 id="intro-heading">1. Introduction &amp; Background</h3>
+        <div id="intro">
+            <h4>1.1 The Reusability Paradox</h4>
             <p>
-            The Space Shuttle introduced reusable silica tiles and reinforced carbon-carbon (RCC) panels, yet each flight still demanded extensive inspection and repair (<a class="cite" href="#ref-curry1993">Curry, 1993</a>). On launch, foam shed from the external tank struck Columbia's left wing (<a class="fig-link" href="#fig1">Figure 1</a>). The resulting RCC damage let superheated gas into the wing during re-entry and destroyed the vehicle (<a class="cite" href="#ref-caib2003">Columbia Accident Investigation Board, 2003</a>). <a class="fig-link" href="#fig2">Figure 2</a> shows the RCC leading-edge panels involved (<a class="cite" href="#ref-nasakennedy2004">NASA Kennedy Space Center, 2004</a>).
+            Early spacecraft used expendable heat shields: Apollo 4's ablative shield, which burns away, was deliberately consumed during re-entry (<a class="cite" href="#ref-msc1968">Manned Spacecraft Center, 1968</a>), an approach unsuited to routine operations (<a class="cite" href="#ref-heppenheimer1999">Heppenheimer, 1999</a>). The Space Shuttle introduced reusable silica tiles and reinforced carbon-carbon (RCC) panels, yet each flight demanded extensive inspection and repair (<a class="cite" href="#ref-curry1993">Curry, 1993</a>). In 2003 foam struck Columbia's wing on launch (<a class="fig-link" href="#fig1">Figure 1</a>), and the resulting RCC damage let superheated gas in during re-entry, destroying the vehicle (<a class="cite" href="#ref-caib2003">Columbia Accident Investigation Board, 2003</a>).
             </p>
 
             <figure class="figure-box standard-img" id="fig1">
                 <img src="columbia-foam-debris.png"
                      alt="Launch image of Space Shuttle Columbia on STS-107 with a circle and label marking foam debris near the external tank and orbiter">
                 <figcaption>
-                    <b>Figure 1:</b> Launch image of STS-107 with the foam debris circled. Source: <a class="cite" href="#ref-caib2003">Columbia Accident Investigation Board (2003, p. 34)</a>; a US Government work.
-                </figcaption>
-            </figure>
-
-            <figure class="figure-box standard-img" id="fig2">
-                <img src="columbia-rcc-panels.jpg"
-                     alt="Row of white mobile stands holding a mockup of the leading edge of Space Shuttle Columbia's left wing, with transparent panels showing the wing's internal structure">
-                <figcaption>
-                    <b>Figure 2:</b> Mockup of the leading edge of Columbia's left wing, displayed at Kennedy Space Center after the accident. Source: <a class="cite" href="#ref-nasa2003">NASA (2003)</a>, image KSC-03pd2767.
+                    <b>Figure 1:</b> STS-107 launch with the foam debris circled. Source: <a class="cite" href="#ref-caib2003">Columbia Accident Investigation Board (2003, p. 34)</a>.
                 </figcaption>
             </figure>
 
             <p>
-            Columbia's lesson is that surviving heat is only half the problem: a spacecraft must also be inspected, repaired and certified quickly enough for reuse to be economic. This tension is the reusability paradox.
+            The lesson is that surviving heat is only half the problem: a spacecraft must also be inspected, repaired and certified quickly enough for reuse to be economic. This tension is the reusability paradox. This paper considers orbital re-entry, where heating is intense but brief, and compares the Shuttle, Starship, Dream Chaser and concept ceramic vehicles using NASA reports, peer-reviewed research and 2026 reports (<a class="fig-link" href="#table1">Table 1</a>).
             </p>
 
-            <h4>1.2 Why Hypersonic Re-entry Is So Hot</h4>
+            <h4>1.2 Why Re-entry Is So Hot</h4>
             <p>
-            Hypersonic flight means speeds above Mach 5 (<a class="cite" href="#ref-nasaglenn">NASA Glenn Research Center, no date</a>). A shock wave compresses the air ahead of the vehicle, so most heating comes from compressed gas rather than surface friction (<a class="cite" href="#ref-tauber1989">Tauber, 1989</a>), and stagnation-point convective heat flux rises roughly with the cube of velocity (<a class="cite" href="#ref-sutton1971">Sutton and Graves, 1971</a>). The ideal stagnation temperature is given by Equation 1 (<a class="cite" href="#ref-ames1953">Ames Research Staff, 1953</a>):
+            Hypersonic flight means speeds above Mach 5, five times the speed of sound (<a class="cite" href="#ref-nasaglenn">NASA Glenn Research Center, no date</a>). A shock wave compresses the air ahead of the vehicle, so most heating comes from compressed gas rather than friction (<a class="cite" href="#ref-tauber1989">Tauber, 1989</a>), and heat flux rises roughly with the cube of velocity (<a class="cite" href="#ref-sutton1971">Sutton and Graves, 1971</a>). The ideal stagnation temperature, that of air brought to rest against the vehicle, is given by Equation 1 (<a class="cite" href="#ref-ames1953">Ames Research Staff, 1953</a>), where T<sub>0</sub> is stagnation temperature, T<sub>&infin;</sub> freestream temperature, &gamma; the ratio of specific heats (1.4) and M the Mach number.
             </p>
 
             <div class="math-box">
             <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
             <msub><mi>T</mi><mn>0</mn></msub>
             <mo>=</mo>
-            <msub><mi>T</mi><mi>∞</mi></msub>
+            <msub><mi>T</mi><mi>&infin;</mi></msub>
             <mrow>
             <mo>(</mo>
             <mn>1</mn>
             <mo>+</mo>
             <mfrac>
-            <mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow>
+            <mrow><mi>&gamma;</mi><mo>&minus;</mo><mn>1</mn></mrow>
             <mn>2</mn>
             </mfrac>
             <msup><mi>M</mi><mn>2</mn></msup>
@@ -163,69 +164,41 @@
             </div>
 
             <p>
-            Here T<sub>0</sub> is the stagnation temperature, T<sub>∞</sub> the freestream temperature, γ the ratio of specific heats (1.4 for air) and M the Mach number.
+            With T<sub>&infin;</sub> = 216.65 K, Mach 5 gives about 1,030 &deg;C and Mach 10 about 4,280 &deg;C (<a class="fig-link" href="#fig2">Figure 2</a>). Real values are lower because energy is absorbed by molecular dissociation (<a class="cite" href="#ref-hayes1959">Hayes and Probstein, 1959</a>) and surfaces radiate heat away, so Figure 2 indicates thermal severity rather than predicting failure: the Shuttle survived orbital-speed re-entry, far above Mach 6. Thermal load still grows with the square of Mach number.
             </p>
 
-            <p>
-            With T<sub>∞</sub> = 216.65 K, Mach 5 gives about 1,030 °C and Mach 10 about 4,280 °C (<a class="fig-link" href="#fig3">Figure 3</a>). Real values are lower because energy is absorbed by molecular dissociation (<a class="cite" href="#ref-hayes1959">Hayes and Probstein, 1959</a>), and a vehicle's surface settles well below the air's stagnation temperature because it radiates heat away. Figure 3 is therefore an indicator of thermal severity, not a failure prediction: the Shuttle survived re-entry at orbital speed, far above Mach 6. It does show that thermal load grows with the square of Mach number, so small speed increases demand disproportionately more of a heat shield.
-            </p>
-
-            <figure class="figure-box full-width" id="fig3">
+            <figure class="figure-box full-width" id="fig2">
                 <div id="limits_div" class="chart-container" role="img" aria-label="Line chart of ideal stagnation temperature in degrees Celsius against Mach number from 1 to 12, rising steeply and crossing horizontal lines for Shuttle RCC and TUFROC limits near Mach 6.2"></div>
                 <figcaption>
-                    <b>Figure 3:</b> Ideal stagnation temperature against Mach number, compared with reusable TPS limits. Calculated with Equation 1 (γ = 1.4, T<sub>∞</sub> = 216.65 K; <a class="cite" href="#ref-ames1953">Ames Research Staff, 1953</a>). The dashed lines mark the approximate temperature capability range of current reusable thermal protection systems (around 1,600–1,650 °C), including Shuttle RCC (<a class="cite" href="#ref-nasakennedy2004">NASA Kennedy Space Center, 2004</a>) and TUFROC (<a class="cite" href="#ref-nasaames2019">NASA Ames Research Center, 2019</a>). The curve crosses this range near Mach 6.2, just above the Mach 5 hypersonic threshold. This is a simplified comparison: the ideal-gas curve over-predicts real temperatures (<a class="cite" href="#ref-hayes1959">Hayes and Probstein, 1959</a>), and surfaces are cooler than the air.
+                    <b>Figure 2:</b> Ideal stagnation temperature against Mach number (Equation 1, &gamma; = 1.4, T<sub>&infin;</sub> = 216.65 K), compared with reusable limits of about 1,650 &deg;C for Shuttle RCC (<a class="cite" href="#ref-nasakennedy2004">NASA Kennedy Space Center, 2004</a>) and 1,600 &deg;C for TUFROC (<a class="cite" href="#ref-nasaames2019">NASA Ames Research Center, 2019</a>). The curve crosses both near Mach 6.2.
                 </figcaption>
             </figure>
-
-            <h4>1.3 Scope and Method</h4>
-            <p>
-            This paper considers orbital re-entry, where heating is intense but brief, rather than sustained hypersonic cruise, which poses a different thermal problem. It compares the Space Shuttle, SpaceX Starship, Dream Chaser and concept ultra-high-temperature ceramic (UHTC) vehicles by heat-shield material, temperature capability and turnaround bottleneck (<a class="fig-link" href="#table1">Table 1</a>). Sources are NASA technical reports, accident-investigation records, peer-reviewed materials research and, for current Starship status, 2026 professional and press reports. The argument is that temperature resistance is improving, but turnaround is now the binding constraint on reuse.
-            </p>
         </div>
     </div>
 
-    <hr>
-
-    <!-- Analysis and Discussion -->
     <div class="section-block">
         <h3 id="analysis-heading">2. Analysis and Discussion</h3>
         <div id="analysis">
             <h4>2.1 Thermal Protection System (TPS) Trade-offs</h4>
             <p>
-            Every thermal protection system (TPS) trades temperature capability against durability, mass and maintenance (<a class="cite" href="#ref-stackpoole2022">Stackpoole, 2022</a>). Apollo's ablator was effective but single-use (<a class="cite" href="#ref-msc1968">Manned Spacecraft Center, 1968</a>), while the Shuttle's tiles and RCC were reusable but maintenance-heavy (<a class="cite" href="#ref-curry1993">Curry, 1993</a>). Newer materials such as TUFROC (<a class="cite" href="#ref-nasaames2019">NASA Ames Research Center, 2019</a>) and UHTCs (<a class="cite" href="#ref-fahrenholtz2017">Fahrenholtz and Hilmas, 2017</a>) extend temperature capability, although many remain costly, brittle or hard to manufacture (<a class="cite" href="#ref-ni2022">Ni <i>et al.</i>, 2022</a>).
-            </p>
-
-            <p>
-            <a class="fig-link" href="#fig3">Figure 3</a> shows why this matters: ideal stagnation temperatures exceed the quoted RCC and TUFROC limits near Mach 6, so materials adequate at low hypersonic speeds face rising demands as speed increases. Yet the Shuttle's survival shows that peak temperature alone does not decide whether a heat shield fails. Thermal capability is necessary but not sufficient, and no current TPS resolves the balance between performance and rapid reuse.
+            Every thermal protection system (TPS) trades temperature capability against durability, mass and maintenance (<a class="cite" href="#ref-stackpoole2022">Stackpoole, 2022</a>). Apollo's ablator was single-use, while Shuttle tiles and RCC were reusable but maintenance-heavy (<a class="cite" href="#ref-curry1993">Curry, 1993</a>). Newer materials such as TUFROC, a carbon-based insulation (<a class="cite" href="#ref-nasaames2019">NASA Ames Research Center, 2019</a>), and ultra-high-temperature ceramics (UHTCs) extend capability (<a class="cite" href="#ref-fahrenholtz2017">Fahrenholtz and Hilmas, 2017</a>), although many remain costly, brittle or hard to manufacture (<a class="cite" href="#ref-ni2022">Ni <i>et al.</i>, 2022</a>). Thermal capability is therefore necessary but not sufficient.
             </p>
 
             <h4>2.2 Turnaround, Inspection and Damage</h4>
             <p>
-            Heat shields must be inspected after every mission for cracks, impacts and degradation. One NASA estimate put Shuttle TPS maintenance at nearly 32,000 labour hours per mission (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>), which made rapid turnaround impractical. In 2005, protruding gap filler on Discovery's underside had to be pulled out by an astronaut during a spacewalk (<a class="fig-link" href="#fig4">Figure 4</a>; <a class="cite" href="#ref-nasasts114">NASA, no date</a>). After Columbia, NASA expanded non-destructive evaluation, such as infrared thermography, to find hidden RCC damage (<a class="cite" href="#ref-nasalangley">NASA Langley Research Center, no date</a>).
+            One NASA estimate put Shuttle TPS maintenance at nearly 32,000 labour hours per mission (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>). In 2005 an astronaut had to remove protruding gap filler from Discovery's underside during a spacewalk (<a class="fig-link" href="#fig3">Figure 3</a>; <a class="cite" href="#ref-nasasts114">NASA, no date</a>). Starship faces the same problem at larger scale: former NASA specialists argue that its roughly 18,000 ceramic tiles (<a class="cite" href="#ref-techcrunch2024">TechCrunch, 2024</a>) are not viable for rapid reuse (<a class="cite" href="#ref-aiaa2026">AIAA, 2026</a>). Metallic hot structures aim to simplify inspection (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>), and infrared thermography finds hidden RCC damage (<a class="cite" href="#ref-nasalangley">NASA Langley Research Center, no date</a>). <a class="fig-link" href="#fig4">Figure 4</a> places these steps in the re-entry-to-relaunch cycle and <a class="fig-link" href="#table1">Table 1</a> compares the vehicles.
             </p>
 
-            <figure class="figure-box standard-img" id="fig4">
+            <figure class="figure-box standard-img" id="fig3">
                 <img src="discovery-tile-damage.png"
                      alt="Inspection imagery of the underside of Space Shuttle Discovery, with circles marking protruding gap filler and tile damage"
-                     style = "width: 55%;">
+                     style="width: 55%;">
                 <figcaption>
-                    <b>Figure 4:</b> Inspection imagery of Space Shuttle Discovery's underside (STS-114, 2005), with protruding gap filler and tile damage marked. Source: <a class="cite" href="#ref-nasasts114">NASA (no date)</a>.
+                    <b>Figure 3:</b> Discovery's underside (STS-114, 2005) with protruding gap filler marked. Source: <a class="cite" href="#ref-nasasts114">NASA (no date)</a>.
                 </figcaption>
             </figure>
 
-            <p>
-            Starship faces the same problem at larger scale. Its heat shield uses roughly 18,000 hexagonal ceramic tiles (<a class="fig-link" href="#fig5">Figure 5</a>; <a class="cite" href="#ref-techcrunch2024">TechCrunch, 2024</a>), and former NASA specialists argue that this tile approach is not viable for rapid reuse (<a class="cite" href="#ref-aiaa2026">AIAA, 2026</a>). Metallic hot structures aim to simplify inspection (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>). <a class="fig-link" href="#fig6">Figure 6</a> places inspection, repair and certification within the re-entry-to-relaunch cycle, and <a class="fig-link" href="#table1">Table 1</a> compares how each vehicle handles them.
-            </p>
-
-            <figure class="figure-box standard-img" id="fig5">
-                <img src="starship-heat-tiles.png"
-                     alt="Close view of black hexagonal heat-shield tiles on a Starship panel, with a white insulating layer behind the tiles and rows of metal pins on the bare surface beside them">
-                <figcaption>
-                    <b>Figure 5:</b> SpaceX Starship hexagonal heat-shield tiles, with the underlying insulation layer and attachment pins visible at the edge of the tiled area. Source: <a class="cite" href="#ref-stackexchange">Space Exploration Stack Exchange (no date)</a>, contributor user19132.
-                </figcaption>
-            </figure>
-
-            <figure class="figure-box full-width" id="fig6">
+            <figure class="figure-box full-width" id="fig4">
                 <svg class="diagram" viewBox="0 0 900 250" role="img" aria-label="Cycle diagram: re-entry, inspect, repair, certify, launch, with inspect, repair and certify marked as the turnaround bottleneck">
                     <defs>
                         <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
@@ -235,19 +208,14 @@
                     <g font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#222">
                         <rect x="20" y="70" width="140" height="70" rx="6" fill="#e8f0fa" stroke="#1a4f8b"/>
                         <text x="90" y="100">Re-entry</text><text x="90" y="120" font-size="12">heat survived</text>
-
                         <rect x="200" y="70" width="140" height="70" rx="6" fill="#fde8e0" stroke="#b5482a"/>
                         <text x="270" y="100">Inspect</text><text x="270" y="120" font-size="12">cracks, impacts</text>
-
                         <rect x="380" y="70" width="140" height="70" rx="6" fill="#fde8e0" stroke="#b5482a"/>
                         <text x="450" y="100">Repair</text><text x="450" y="120" font-size="12">tiles, panels</text>
-
                         <rect x="560" y="70" width="140" height="70" rx="6" fill="#fde8e0" stroke="#b5482a"/>
                         <text x="630" y="100">Certify</text><text x="630" y="120" font-size="12">safe to fly</text>
-
                         <rect x="740" y="70" width="140" height="70" rx="6" fill="#e8f0fa" stroke="#1a4f8b"/>
                         <text x="810" y="100">Launch</text><text x="810" y="120" font-size="12">next mission</text>
-
                         <g stroke="#555" stroke-width="2" fill="none" marker-end="url(#arr)">
                             <line x1="160" y1="105" x2="198" y2="105"/>
                             <line x1="340" y1="105" x2="378" y2="105"/>
@@ -256,89 +224,75 @@
                             <path d="M810,70 V30 H90 V68"/>
                         </g>
                         <text x="450" y="22" font-size="12" fill="#555">Repeat every flight</text>
-
                         <path d="M200,155 V165 H700 V155" stroke="#b5482a" stroke-width="2" fill="none"/>
                         <text x="450" y="190" fill="#b5482a" font-weight="bold">Turnaround bottleneck</text>
                         <text x="450" y="210" font-size="12" fill="#b5482a">Shuttle: nearly 32,000 maintenance hours per mission</text>
                     </g>
                 </svg>
                 <figcaption>
-                    <b>Figure 6:</b> The reusability cycle and its turnaround bottleneck. Thermal survival covers only the re-entry stage; inspection, repair and certification are where the Shuttle accumulated its maintenance burden (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>). Conceptual diagram by the author.
+                    <b>Figure 4:</b> The reusability cycle; inspection, repair and certification form the turnaround bottleneck (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>).
                 </figcaption>
             </figure>
 
             <table id="table1">
-                <caption>Table 1: Comparison of Reusable Re-entry Heat-Shield Approaches</caption>
+                <caption>Table 1: Comparison of reusable heat-shield approaches</caption>
                 <thead>
                 <tr>
-                    <th scope="col">Vehicle / System</th>
-                    <th scope="col">Primary TPS Material</th>
-                    <th scope="col">Temperature Capability</th>
-                    <th scope="col">Turnaround Bottleneck</th>
+                    <th scope="col">Vehicle</th>
+                    <th scope="col">Heat shield</th>
+                    <th scope="col">Turnaround bottleneck</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <th scope="row">Space Shuttle Orbiter</th>
-                    <td>Silica tiles and blankets; RCC on nose and wing leading edges (<a class="cite" href="#ref-curry1993">Curry, 1993</a>)</td>
-                    <td>Up to about 1,650 °C on the hottest surfaces (<a class="cite" href="#ref-nasakennedy2004">NASA Kennedy Space Center, 2004</a>)</td>
-                    <td>Tile inspection and repair; nearly 32,000 maintenance hours per mission (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>)</td>
+                    <th scope="row">Space Shuttle</th>
+                    <td>Silica tiles, RCC (<a class="cite" href="#ref-curry1993">Curry, 1993</a>)</td>
+                    <td>About 32,000 maintenance hours (<a class="cite" href="#ref-scotti2003">Scotti, Clay and Rezin, 2003</a>)</td>
                 </tr>
                 <tr>
-                    <th scope="row">SpaceX Starship</th>
-                    <td>About 18,000 hexagonal ceramic tiles (<a class="cite" href="#ref-techcrunch2024">TechCrunch, 2024</a>)</td>
-                    <td>Not confirmed in public sources</td>
-                    <td>Tile inspection and attachment; experts doubt rapid reuse (<a class="cite" href="#ref-aiaa2026">AIAA, 2026</a>)</td>
+                    <th scope="row">Starship</th>
+                    <td>About 18,000 ceramic tiles (<a class="cite" href="#ref-techcrunch2024">TechCrunch, 2024</a>)</td>
+                    <td>Experts doubt rapid reuse (<a class="cite" href="#ref-aiaa2026">AIAA, 2026</a>)</td>
                 </tr>
                 <tr>
                     <th scope="row">Dream Chaser</th>
-                    <td>TUFROC (carbon-based cap on silica insulating base), licensed from NASA (<a class="cite" href="#ref-nasaames2019">NASA Ames Research Center, 2019</a>)</td>
-                    <td>Reusable to about 1,600 °C (<a class="cite" href="#ref-nasaames2019">NASA Ames Research Center, 2019</a>)</td>
-                    <td>Little public turnaround data</td>
+                    <td>TUFROC (<a class="cite" href="#ref-nasaames2019">NASA Ames Research Center, 2019</a>)</td>
+                    <td>Little public data</td>
                 </tr>
                 <tr>
-                    <th scope="row">Future hypersonic glide vehicles (concept)</th>
-                    <td>Ultra-high temperature ceramics (UHTCs)</td>
-                    <td>Highest known melting points; usable limits still being tested (<a class="cite" href="#ref-fahrenholtz2017">Fahrenholtz and Hilmas, 2017</a>)</td>
-                    <td>Brittleness and difficult manufacture (<a class="cite" href="#ref-ni2022">Ni <i>et al.</i>, 2022</a>)</td>
+                    <th scope="row">Concept vehicles</th>
+                    <td>UHTCs (<a class="cite" href="#ref-fahrenholtz2017">Fahrenholtz and Hilmas, 2017</a>)</td>
+                    <td>Brittle, hard to make (<a class="cite" href="#ref-ni2022">Ni <i>et al.</i>, 2022</a>)</td>
                 </tr>
                 </tbody>
             </table>
-            <p class="table-note">Temperatures quoted in °F by the sources are converted to °C.</p>
 
-            <h4>2.3 Counter-evidence: Falcon 9 and Starship Progress</h4>
+            <h4>2.3 Counter-evidence: Falcon 9 and Starship</h4>
             <p>
-            The strongest counter-argument is that rapid reuse already works. Falcon 9 first stages are routinely refurbished, and one booster reached a record 37th flight in August 2026 (<a class="cite" href="#ref-upi2026">Keppeler, 2026</a>). Booster re-entry is much slower than orbital return, however, so this shows that maintenance can be engineered down when heating is moderate, which supports the turnaround argument rather than refuting it. Starship's progress is real: SpaceX reportedly caught the upper stage after orbital flight for the first time in November 2026, although reporting notes its heat shield is not yet fully reusable (<a class="cite" href="#ref-timeslive2026">TimesLIVE, 2026</a>).
+            The strongest counter-argument is that rapid reuse already works: one Falcon 9 booster reached a record 37th flight in August 2026 (<a class="cite" href="#ref-upi2026">Keppeler, 2026</a>). Booster re-entry is much slower than orbital return, however, so this shows that maintenance can be engineered down under moderate heating, supporting the turnaround argument. SpaceX reportedly caught Starship's upper stage after orbital flight in November 2026, although its heat shield is not yet fully reusable (<a class="cite" href="#ref-timeslive2026">TimesLIVE, 2026</a>).
             </p>
         </div>
     </div>
 
-    <hr>
-
-    <!-- Conclusion (not included in word count) -->
     <div class="section-block">
         <h3 id="conclusion-heading">3. Conclusion</h3>
         <div id="conclusion">
             <p>
-            This paper has argued that, for orbital re-entry, surviving the heat is no longer the binding constraint on reusable spacecraft; turnaround is. Ideal stagnation temperatures climb steeply with Mach number (<a class="fig-link" href="#fig3">Figure 3</a>), and materials such as TUFROC and UHTCs raise the temperatures heat shields can tolerate. Yet the Shuttle's maintenance burden of nearly 32,000 hours per mission and the continuing inspection challenge of Starship's tiles show that thermal capability alone does not deliver rapid reuse.
+            For orbital re-entry, surviving the heat is no longer the binding constraint on reusable spacecraft; turnaround is. Temperatures climb steeply with Mach number (<a class="fig-link" href="#fig2">Figure 2</a>) and newer materials raise heat-shield limits, yet the Shuttle's 32,000 maintenance hours and Starship's inspection challenge show that thermal capability alone does not deliver rapid reuse. Falcon 9 shows fast reuse is possible under moderate heating, so progress likely depends on heat shields that are quick to inspect, repair and certify.
             </p>
             <p>
-            Falcon 9 demonstrates that fast, repeated reuse is achievable under moderate heating, so the open question is whether the same can be done at orbital re-entry heating. The evidence reviewed suggests the answer depends less on a single hotter material than on heat shields that are quick to inspect, repair and certify, for example through metallic hot structures and non-destructive evaluation.
-            </p>
-            <p>
-            Hence, the true reusability paradox is that modern spacecraft can increasingly survive hypersonic re-entry, yet still cannot be returned to service quickly enough for airline-style operations.
-            </p>
-            <p>
-            This review is limited to published sources: Starship evidence relies partly on press reports and Dream Chaser has little public turnaround data. The conclusions should be revisited as flight results are published.
+            Hence, the true reusability paradox is that modern spacecraft can increasingly survive hypersonic re-entry, yet still cannot return to service quickly enough for airline-style operations. This review relies on published sources, and Starship evidence is partly press reports.
             </p>
         </div>
     </div>
+
+    </div><!-- end #article -->
 
     <hr>
 
     <!-- References -->
     <div class="section-block">
-        <h3 id="references">References</h3>
+        <h3 id="references"><b>References</b></h3>
         <ol class="references">
             <li id="ref-aiaa2026">AIAA (2026) '<a href="https://aiaa.org/2026/07/28/starship-heat-shield-tech-is-not-viable-for-rapid-reuse-say-experts/" target="_blank">Starship heat shield tech is not viable for rapid reuse, say experts</a>', <i>AIAA</i>, 28 July. Available at: https://aiaa.org/2026/07/28/starship-heat-shield-tech-is-not-viable-for-rapid-reuse-say-experts/ (Accessed: 26 November 2026).</li>
             <li id="ref-ames1953">Ames Research Staff (1953) <a href="https://www.nasa.gov/wp-content/uploads/2023/03/equations-tables-charts-compressibleflow-report-1135.pdf" target="_blank"><i>Equations, tables, and charts for compressible flow</i></a>. NACA Report 1135. Washington, DC: National Advisory Committee for Aeronautics.</li>
@@ -349,7 +303,6 @@
             <li id="ref-heppenheimer1999">Heppenheimer, T.A. (1999) <a href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-4221.pdf" target="_blank"><i>The Space Shuttle decision: NASA's search for a reusable space vehicle</i></a>. NASA SP-4221. Washington, DC: NASA History Office.</li>
             <li id="ref-upi2026">Keppeler, J. (2026) '<a href="https://www.upi.com/Top_News/US/2026/08/25/SpaceX-sets-a-rocket-reuse-record-with-Falcon-9-launch/7011787681645/" target="_blank">SpaceX sets a rocket-reuse record with Falcon 9 launch</a>', <i>UPI</i>, 25 August. Available at: https://www.upi.com/Top_News/US/2026/08/25/SpaceX-sets-a-rocket-reuse-record-with-Falcon-9-launch/7011787681645/ (Accessed: 26 November 2026).</li>
             <li id="ref-msc1968">Manned Spacecraft Center (1968) <a href="https://www.ibiblio.org/apollo/Documents/46145200-Apollo-4-Mission-Report.pdf" target="_blank"><i>Apollo 4 mission report</i></a>. MSC-PA-R-68-1. Houston, TX: NASA Manned Spacecraft Center.</li>
-            <li id="ref-nasa2003">NASA (2003) <i>Columbia Debris</i>, NASA Image KSC-03pd2767. Kennedy Space Center, FL: NASA. Available at: <a href="https://images.nasa.gov/details/KSC-03pd2767" target="_blank">https://images.nasa.gov/details/KSC-03pd2767</a> (Accessed: 26 November 2026).</li>
             <li id="ref-nasasts114">NASA (no date) <a href="https://www.nasa.gov/mission/sts-114" target="_blank"><i>STS-114</i></a>. Available at: https://www.nasa.gov/mission/sts-114 (Accessed: 26 November 2026).</li>
             <li id="ref-nasaames2019">NASA Ames Research Center (2019) <a href="https://ntrs.nasa.gov/citations/20190030273" target="_blank"><i>TUFROC thermal protection system</i></a>. NASA Technical Reports Server, ID 20190030273. Moffett Field, CA: NASA.</li>
             <li id="ref-nasaglenn">NASA Glenn Research Center (no date) <a href="https://www.grc.nasa.gov/www/BGH/" target="_blank"><i>Beginner's guide to hypersonics</i></a>. Available at: https://www.grc.nasa.gov/www/BGH/ (Accessed: 26 November 2026).</li>
@@ -357,8 +310,7 @@
             <li id="ref-nasalangley">NASA Langley Research Center (no date) <a href="https://www.nasa.gov/langley/nesb/infrared-thermography-nesb" target="_blank"><i>Infrared thermography</i></a>. Available at: https://www.nasa.gov/langley/nesb/infrared-thermography-nesb (Accessed: 26 November 2026).</li>
             <li id="ref-ni2022">Ni, D. <i>et al.</i> (2022) '<a href="https://doi.org/10.1007/s40145-021-0550-6" target="_blank">Advances in ultra-high temperature ceramics, composites, and coatings</a>', <i>Journal of Advanced Ceramics</i>, 11(1), pp. 1–56.</li>
             <li id="ref-scotti2003">Scotti, S.J., Clay, C. and Rezin, M. (2003) <a href="https://ntrs.nasa.gov/citations/20040008891" target="_blank">'Structures and materials technologies for extreme environments applied to reusable launch vehicles'</a>, <i>AIAA/ICAS International Symposium and Exposition</i>, Dayton, OH, 14–17 July. Reston, VA: AIAA, Paper 2003-2697.</li>
-            <li id="ref-stackexchange">Space Exploration Stack Exchange (no date) '<a href="https://space.stackexchange.com/questions/50672/how-many-different-hexagonal-tiles-modules-are-required-to-pave-one-starship" target="_blank">How many different hexagonal tiles/modules are required to pave one Starship?</a>', question 50672. Available at: https://space.stackexchange.com/questions/50672/how-many-different-hexagonal-tiles-modules-are-required-to-pave-one-starship (Accessed: 26 November 2026). Image source only.</li>
-            <li id="ref-stackpoole2022">Stackpoole, M. (2022) '<a href="https://ntrs.nasa.gov/api/citations/20220008649/downloads/Stackpoole%20FAR%20Final.pdf" target="_blank">Thermal protection materials and systems at NASA Ames Research Center</a>', <i>2nd International Conference on Flight Vehicles, Aerothermodynamics and Re-entry Missions & Engineering (FAR)</i>, Heilbronn, Germany, 19–23 June.</li>
+            <li id="ref-stackpoole2022">Stackpoole, M. (2022) '<a href="https://ntrs.nasa.gov/api/citations/20220008649/downloads/Stackpoole%20FAR%20Final.pdf" target="_blank">Thermal protection materials and systems at NASA Ames Research Center</a>', <i>2nd International Conference on Flight Vehicles, Aerothermodynamics and Re-entry Missions &amp; Engineering (FAR)</i>, Heilbronn, Germany, 19–23 June.</li>
             <li id="ref-sutton1971">Sutton, K. and Graves, R.A. (1971) <a href="https://ntrs.nasa.gov/citations/19720003329" target="_blank"><i>A general stagnation-point convective-heating equation for arbitrary gas mixtures</i></a>. NASA Technical Report NASA-TR-R-376. Washington, DC: NASA.</li>
             <li id="ref-tauber1989">Tauber, M.E. (1989) <a href="https://ntrs.nasa.gov/api/citations/19890017745/downloads/19890017745.pdf" target="_blank"><i>A review of high-speed, convective, heat-transfer computation methods</i></a>. NASA Technical Paper 2914. Moffett Field, CA: NASA Ames Research Center.</li>
             <li id="ref-techcrunch2024">TechCrunch (2024) '<a href="https://techcrunch.com/2024/05/30/spacex-sent-starship-to-orbit-the-next-launch-will-try-to-bring-it-back/" target="_blank">SpaceX sent Starship to orbit; the next launch will try to bring it back</a>', <i>TechCrunch</i>, 30 May. Available at: https://techcrunch.com/2024/05/30/spacex-sent-starship-to-orbit-the-next-launch-will-try-to-bring-it-back/ (Accessed: 26 November 2026).</li>
@@ -370,7 +322,7 @@
 
     <!-- Footer: Word Count & GitHub Last Modified Check -->
     <div class="footer-meta">
-        <p id="totalWordCount"><b>Total word count:</b> Calculating...</p>
+        <p id="totalWordCount"><b>Total word count (excluding abstract and references):</b> Calculating...</p>
         <div id="last-updated">Loading last update time...</div>
         <button class="btn" onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
     </div>
@@ -439,8 +391,8 @@
         var data = new google.visualization.DataTable();
         data.addColumn('number', 'Mach Number');
         data.addColumn('number', 'Ideal stagnation temperature');
-        data.addColumn('number', 'Shuttle RCC (~1650°C)');
-        data.addColumn('number', 'TUFROC (~1600°C)');
+        data.addColumn('number', 'Shuttle RCC (~1650\u00B0C)');
+        data.addColumn('number', 'TUFROC (~1600\u00B0C)');
 
         var rows = [];
         for (var m = 1; m <= 12; m += 0.5) {
@@ -451,29 +403,12 @@
         var options = {
             title: 'Ideal Stagnation Temperature vs. Current Reusable TPS Capability',
             hAxis: { title: 'Mach Number' },
-            vAxis: {
-              title: 'Temperature (°C)',
-              viewWindow: {
-                min: 0,
-                max: 5000
-              }
-            },
+            vAxis: { title: 'Temperature (\u00B0C)', viewWindow: { min: 0, max: 5000 } },
             legend: { position: 'bottom' },
             series: {
-             0: {
-               lineWidth: 3,
-               color: '#1a4f8b'
-             },
-             1: {
-               lineWidth: 4,
-               lineDashStyle: [8,4],
-               color: '#d9534f'
-             },
-             2: {
-               lineWidth: 4,
-               lineDashStyle: [2,2],
-               color: '#2e8b57'
-             }
+                0: { lineWidth: 3, color: '#1a4f8b' },
+                1: { lineWidth: 4, lineDashStyle: [8, 4], color: '#d9534f' },
+                2: { lineWidth: 4, lineDashStyle: [2, 2], color: '#2e8b57' }
             }
         };
 
@@ -485,26 +420,28 @@
     });
 </script>
 
-<!-- Word Count Script -->
+<!-- Word Count Script: counts the whole article (headings, paragraphs, captions, table, in-text citations,
+     conclusion). Excludes abstract, presentation, reference list, and the text drawn inside charts/SVG. -->
 <script>
-    function displayWordCount(sectionId) {
-        const section = document.getElementById(sectionId);
-        if (!section) return 0;
-
-        let text = '';
-        section.querySelectorAll('p').forEach(p => {
-            if (!p.classList.contains('table-note')) text += p.textContent + ' ';
-        });
-
-        return text.trim() ? text.trim().split(/\s+/).length : 0;
+    function countArticleWords() {
+        const source = document.getElementById("article");
+        if (!source) return 0;
+        const clone = source.cloneNode(true);
+        clone.querySelectorAll(".chart-container, svg, script, style").forEach(el => el.remove());
+        clone.removeAttribute("id");
+        clone.style.cssText = "position:absolute; left:-99999px; top:0; width:800px;";
+        document.body.appendChild(clone);
+        const text = clone.innerText || clone.textContent;
+        document.body.removeChild(clone);
+        return text.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
     }
 
     function displayTotalWordCount() {
-        const total = displayWordCount("intro") + displayWordCount("analysis");
-        document.getElementById("totalWordCount").innerHTML = `<b>Total word count:</b> ${total}`;
+        document.getElementById("totalWordCount").innerHTML =
+            `<b>Total word count (excluding abstract and references):</b> ${countArticleWords()}`;
     }
 
-    window.addEventListener('load', displayTotalWordCount);
+    window.addEventListener("load", displayTotalWordCount);
 </script>
 
 </body>
